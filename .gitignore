@@ -1,15 +1,23 @@
-work/*
-bd/*
+# 1. Ignore everything by default
+*
 
-# Ignore the vitis folder contents
-sw/vitis/*
-# Un-ignore the hardware handoff file
-!sw/design_1_wrapper_2_fft.xsa
-# Un-ignore the directory path down to the C file
-!sw/vitis/hello_world_1/
-sw/vitis/hello_world_1/*
-!sw/vitis/hello_world_1/src/
-sw/vitis/hello_world_1/src/*
-# Finally, un-ignore the actual C file
-!sw/vitis/hello_world_1/src/helloworld.c
+# 2. Keep the .gitignore file itself
+!.gitignore
 
+# 3. Keep all TCL scripts in the root directory (Project build script, design_1.tcl)
+!*.tcl
+
+# 4. Keep the RTL folder and all Verilog/SystemVerilog files inside it
+!rtl/
+!rtl/**
+
+# 5. Keep the Constraints folder and all XDC files inside it
+!constraints/
+!constraints/**
+
+!bd/
+!bd/**/
+!bd/**/*.bd
+
+#other files
+!cos_wave.coe
